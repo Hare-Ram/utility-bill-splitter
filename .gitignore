@@ -26,6 +26,11 @@ build/Release
 node_modules/
 dist
 
+# Environment variables
+.env
+.env.*
+!.env.example
+
 # yarn v2
 .yarn/cache
 .yarn/unplugged

@@ -69,8 +69,6 @@ npm start
 
 Starts the webpack dev server with hot reload at **http://localhost:8080**. Open that URL in a browser to use the app standalone.
 
-
-
 ### Production build
 
 ```sh
@@ -81,32 +79,31 @@ Emits a production build to `dist/` (ready for Firebase Hosting).
 
 ### Scripts
 
-| Command               | What it does                                                        |
-| --------------------- | ------------------------------------------------------------------- |
-| `npm start`           | Dev server on port 8080 (`config/webpack.dev.js`)                   |
-| `npm run build`       | Production build to `dist/` (`config/webpack.prod.js`)              |
-
+| Command         | What it does                                           |
+| --------------- | ------------------------------------------------------ |
+| `npm start`     | Dev server on port 8080 (`config/webpack.dev.js`)      |
+| `npm run build` | Production build to `dist/` (`config/webpack.prod.js`) |
 
 ## Using it as a micro-frontend (Module Federation)
 
 This repo is built as a **webpack Module Federation remote**:
 
-|            | Value                                                    |
-| ---------- | -------------------------------------------------------- |
-| Remote name | `utility_bill_splitter`                                 |
-| Entry file | `remoteEntry.js`                                        |
-| Exposes    | `./App`                                                  |
-| Shared     | `react` and `react-dom` (singletons, required versions from `package.json`) |
+|             | Value                                                                       |
+| ----------- | --------------------------------------------------------------------------- |
+| Remote name | `utility_bill_splitter`                                                     |
+| Entry file  | `remoteEntry.js`                                                            |
+| Exposes     | `./App`                                                                     |
+| Shared      | `react` and `react-dom` (singletons, required versions from `package.json`) |
 
 **Development** — the dev server sets `publicPath: http://localhost:8080/`, so a host app can consume it like this:
 
 ```js
 // host app webpack config
 new ModuleFederationPlugin({
-    name: 'host_app',
-    remotes: {
-        utility_bill_splitter: 'utility_bill_splitter@http://localhost:8080/remoteEntry.js',
-    },
+  name: 'host_app',
+  remotes: {
+    utility_bill_splitter: 'utility_bill_splitter@http://localhost:8080/remoteEntry.js',
+  },
 });
 ```
 
@@ -125,6 +122,7 @@ A live host app is at <https://projects.hareram.dev/>.
 `firebase.json` publishes the `dist/` folder; `.firebaserc` points at the Firebase project `utility-bill-splitter`.
 
 **CI** (`.github/workflows/`):
+
 - Push to `main` → deploy to the **live** channel (`https://utility-bill-splitter.web.app`)
 - Pull requests → deploy to a **preview** channel
 
